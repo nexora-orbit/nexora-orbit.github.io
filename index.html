@@ -991,6 +991,23 @@
       .pay-method strong { display: inline-flex; align-items: center; gap: 9px; }
       .pay-method strong .icon { color: var(--gold); }
       .pay-method span { color: var(--muted); font-size: 0.94rem; }
+      .pay-num { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .pay-num .num-text { color: var(--text); font-weight: 700; letter-spacing: 0.03em; font-size: 1.02rem; }
+      .copy-num-btn {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--gold-soft);
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      .copy-num-btn:hover { border-color: var(--gold); }
+      .copy-num-btn .icon { width: 17px; height: 17px; }
       .step-action { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
       .step-action .btn { min-height: 46px; padding: 9px 18px; }
       .btn-ghost {
@@ -1896,7 +1913,7 @@
                   <div class="pay-methods">
                     <div class="pay-method">
                       <strong><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>Member plan</strong>
-                      <span>ဈေးနှုန်း — [ ] ကျပ် · အသုံးပြုခွင့်ကာလ — [ ]</span>
+                      <span>ဈေးနှုန်း မကြာမီ ကြေညာပါမည်</span>
                     </div>
                   </div>
                 </div>
@@ -1904,16 +1921,24 @@
               <li>
                 <span class="num">၃</span>
                 <div>
-                  <h3>KBZPay သို့မဟုတ် WavePay ဖြင့် ငွေချေပါ</h3>
-                  <p>အဆင်ပြေတဲ့ နည်းလမ်းတစ်ခုနဲ့ ငွေလွှဲပြီး ငွေချေပြီးကြောင်း screenshot ကို သိမ်းထားပါ။</p>
+                  <h3>KBZPay / AYA Pay / WavePay / CB Pay ဖြင့် ငွေချေပါ</h3>
+                  <p>အဆင်ပြေတဲ့ နည်းလမ်းတစ်ခုနဲ့ အောက်ပါနံပါတ်သို့ ငွေလွှဲပြီး ငွေချေပြီးကြောင်း screenshot ကို သိမ်းထားပါ။ နံပါတ်ကို ကူးယူရန် ခလုတ်ကို နှိပ်ပါ။</p>
                   <div class="pay-methods">
                     <div class="pay-method">
                       <strong><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg>KBZPay</strong>
-                      <span>အမည် — [ ] · နံပါတ် — [ ]</span>
+                      <span class="pay-num"><span class="num-text">09777708620</span><button type="button" class="copy-num-btn" data-copy="09777708620" aria-label="KBZPay နံပါတ် 09777708620 ကူးယူရန်"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>ကူးယူရန်</button></span>
+                    </div>
+                    <div class="pay-method">
+                      <strong><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg>AYA Pay</strong>
+                      <span class="pay-num"><span class="num-text">09777708620</span><button type="button" class="copy-num-btn" data-copy="09777708620" aria-label="AYA Pay နံပါတ် 09777708620 ကူးယူရန်"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>ကူးယူရန်</button></span>
                     </div>
                     <div class="pay-method">
                       <strong><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg>WavePay</strong>
-                      <span>အမည် — [ ] · နံပါတ် — [ ]</span>
+                      <span class="pay-num"><span class="num-text">09777708620</span><button type="button" class="copy-num-btn" data-copy="09777708620" aria-label="WavePay နံပါတ် 09777708620 ကူးယူရန်"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>ကူးယူရန်</button></span>
+                    </div>
+                    <div class="pay-method">
+                      <strong><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg>CB Pay</strong>
+                      <span class="pay-num"><span class="num-text">09254834583</span><button type="button" class="copy-num-btn" data-copy="09254834583" aria-label="CB Pay နံပါတ် 09254834583 ကူးယူရန်"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>ကူးယူရန်</button></span>
                     </div>
                   </div>
                 </div>
@@ -1963,7 +1988,7 @@
 
               <div class="form-alert error" id="form-error" role="alert">
                 <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
-                <span>ပို့၍ မရသေးပါ။ အင်တာနက် ပြန်စစ်ပြီး ထပ်ကြိုးစားပါ။ မရသေးရင် Telegram — [ ] သို့ username၊ Telegram ဖုန်းနံပါတ်နှင့် ငွေချေ screenshot ကို တိုက်ရိုက် ပို့ပေးပါ။</span>
+                <span>ပို့၍ မရသေးပါ။ အင်တာနက် ပြန်စစ်ပြီး ထပ်ကြိုးစားပါ။ မရသေးရင် Telegram — 09777708620 သို့ username၊ Telegram ဖုန်းနံပါတ်နှင့် ငွေချေ screenshot ကို တိုက်ရိုက် ပို့ပေးပါ။</span>
               </div>
 
               <form class="order-form" id="signup-form" action="https://formsubmit.co/victorbashwe@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
@@ -1987,7 +2012,7 @@
                 <div class="field">
                   <label for="buyer-plan">Plan</label>
                   <select id="buyer-plan" name="plan">
-                    <option value="Member — [ ] ကျပ် / [ ]">Member — [ ] ကျပ် / [ ]</option>
+                    <option value="Member — ဈေးနှုန်း မကြာမီ">Member — ဈေးနှုန်း မကြာမီ ကြေညာပါမည်</option>
                     <option value="အသေးစိတ် မေးမြန်းလိုပါသည်">အသေးစိတ် မေးမြန်းလိုပါသည်</option>
                   </select>
                 </div>
@@ -1995,7 +2020,9 @@
                   <label>ငွေချေနည်း</label>
                   <div class="method-pills" role="radiogroup" aria-label="ငွေချေနည်း ရွေးချယ်ရန်">
                     <label><input type="radio" name="payment_method" value="KBZPay" checked /> KBZPay</label>
+                    <label><input type="radio" name="payment_method" value="AYA Pay" /> AYA Pay</label>
                     <label><input type="radio" name="payment_method" value="WavePay" /> WavePay</label>
+                    <label><input type="radio" name="payment_method" value="CB Pay" /> CB Pay</label>
                   </div>
                 </div>
                 <div class="field">
@@ -2040,9 +2067,9 @@
 
               <p class="after-copy">
                 <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
-                <span>ပို့လို့ မရရင် Telegram — [ ] သို့ username၊ Telegram ဖုန်းနံပါတ်နှင့် ငွေချေ screenshot ကို တိုက်ရိုက် ပို့ပေးပါ။</span>
+                <span>ပို့လို့ မရရင် Telegram — <strong>09777708620</strong> သို့ username၊ Telegram ဖုန်းနံပါတ်နှင့် ငွေချေ screenshot ကို တိုက်ရိုက် ပို့ပေးပါ။ <button type="button" class="copy-num-btn" data-copy="09777708620" aria-label="Telegram နံပါတ် 09777708620 ကူးယူရန်"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>နံပါတ် ကူးယူရန်</button></span>
               </p>
-              <p class="placeholder-note">ဈေးနှုန်း၊ ငွေလွှဲနံပါတ်နှင့် Telegram ဆက်သွယ်ရန်တို့မှာ [ ] နေရာတွင် မကြာမီ ဖြည့်သွင်းပါမည်။ ပထမဆုံးအကြိမ် တင်သွင်းမှုတွင် ပိုင်ရှင်က email ထဲက confirmation link ကို နှိပ်ပြီး form ကို activate လုပ်ရန် လိုနိုင်ပါသည်။</p>
+              <p class="placeholder-note">Member ဈေးနှုန်းကို မကြာမီ ကြေညာပါမည်။ မေးမြန်းလိုပါက Telegram — 09777708620 သို့ ဆက်သွယ်ပါ။</p>
             </aside>
           </div>
         </div>
@@ -2065,15 +2092,15 @@
             </details>
             <details>
               <summary>ငွေချေပြီးရင် ဘာလုပ်ရမလဲ။</summary>
-              <p>ဒီ website က Sign Up Request ပုံစံမှာ လိုချင်တဲ့ username၊ Telegram ဖုန်းနံပါတ် ဖြည့်ပြီး ငွေချေပြီး screenshot (SS) ပုံ တွဲတင်လိုက်ပါ။ Request က ကျွန်တော်တို့ဆီ တိုက်ရိုက် ရောက်လာပါမည်။ ပို့လို့ မရရင် Telegram — [ ] သို့ အဲဒီသုံးခု တိုက်ရိုက် ပို့ပေးပါ။</p>
+              <p>ဒီ website က Sign Up Request ပုံစံမှာ လိုချင်တဲ့ username၊ Telegram ဖုန်းနံပါတ် ဖြည့်ပြီး ငွေချေပြီး screenshot (SS) ပုံ တွဲတင်လိုက်ပါ။ Request က ကျွန်တော်တို့ဆီ တိုက်ရိုက် ရောက်လာပါမည်။ ပို့လို့ မရရင် Telegram — 09777708620 သို့ အဲဒီသုံးခု တိုက်ရိုက် ပို့ပေးပါ။</p>
             </details>
             <details>
               <summary>ငွေချေပြီးရင် အကောင့် ဘယ်လောက်ကြာမှ ရမလဲ။</summary>
-              <p>Request နဲ့ screenshot စစ်ဆေးပြီးတာနဲ့ အကောင့်ကို create လုပ်ပြီး username နှင့် password ကို သင့် Telegram ကို ပြန်ပို့ပေးပါမည်။ ပုံမှန်ကြာချိန် — [ ]</p>
+              <p>Request နဲ့ screenshot စစ်ဆေးပြီးတာနဲ့ အကောင့်ကို create လုပ်ပြီး username နှင့် password ကို သင့် Telegram ကို ပြန်ပို့ပေးပါမည်။</p>
             </details>
             <details>
               <summary>Password မေ့သွားရင် ဘယ်လိုလုပ်ရမလဲ။</summary>
-              <p>Telegram — [ ] သို့ ဆက်သွယ်ပြီး ဝယ်ယူစဉ်က ဖုန်းနံပါတ်နဲ့ ငွေချေ screenshot ကို ပြန်ပြပေးပါ။ Password အသစ် ပြန်ထုတ်ပေးပါမည်။</p>
+              <p>Telegram — 09777708620 သို့ ဆက်သွယ်ပြီး ဝယ်ယူစဉ်က ဖုန်းနံပါတ်နဲ့ ငွေချေ screenshot ကို ပြန်ပြပေးပါ။ Password အသစ် ပြန်ထုတ်ပေးပါမည်။</p>
             </details>
             <details>
               <summary>အကောင့်တစ်ခုကို လူအများနဲ့ မျှသုံးလို့ ရပါသလား။</summary>
@@ -2128,6 +2155,7 @@
           <strong>Nexora Orbit</strong>
           <p>Stay in Orbit. Keep Growing.</p>
           <p>မြန်မာလို စာအုပ်အကျဉ်းချုပ် သင်ခန်းစာများ</p>
+          <p>Telegram ဆက်သွယ်ရန် — <strong>09777708620</strong> <button type="button" class="copy-num-btn" data-copy="09777708620" aria-label="Telegram နံပါတ် 09777708620 ကူးယူရန်"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>ကူးယူရန်</button></p>
         </div>
         <nav class="footer-links" aria-label="အောက်ခြေ မီနူး">
           <a href="#books">စာအုပ်များ</a>
@@ -2174,6 +2202,30 @@
             toast.classList.remove("show");
           }, 2600);
         }
+
+        /* Copy payment / contact numbers */
+        Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
+          btn.addEventListener("click", function () {
+            var num = btn.getAttribute("data-copy");
+            function done() { showToast(num + " ကို ကူးယူပြီးပါပြီ"); }
+            function fallback() {
+              var ta = document.createElement("textarea");
+              ta.value = num;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); done(); }
+              catch (e) { showToast("နံပါတ် — " + num); }
+              document.body.removeChild(ta);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(num).then(done, fallback);
+            } else {
+              fallback();
+            }
+          });
+        });
 
         /* Sample lesson preview */
         var ideas = [
