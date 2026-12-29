@@ -943,6 +943,125 @@
         text-align: center;
       }
 
+      /* Buyer flow */
+      .flow-progress {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 34px;
+        padding: 0;
+        list-style: none;
+      }
+      .flow-progress li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px 8px 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--bg);
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+      .flow-progress b {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--teal);
+        color: #fff;
+        font-size: 0.9rem;
+      }
+      .flow-progress li:last-child b { background: var(--gold); color: #21083d; }
+      .pay-methods { display: grid; gap: 10px; margin-top: 14px; }
+      .pay-method {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 18px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--bg);
+      }
+      .pay-method strong { display: inline-flex; align-items: center; gap: 9px; }
+      .pay-method strong .icon { color: var(--gold); }
+      .pay-method span { color: var(--muted); font-size: 0.94rem; }
+      .step-action { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+      .step-action .btn { min-height: 46px; padding: 9px 18px; }
+      .btn-ghost {
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+      .order-form { display: grid; gap: 14px; margin-bottom: 18px; }
+      .field label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        min-height: 52px;
+        padding: 11px 15px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+      }
+      .field input::placeholder { color: var(--muted); }
+      .method-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .method-pills label {
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 0;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        cursor: pointer;
+        text-align: center;
+      }
+      .method-pills input { width: 18px; height: 18px; accent-color: var(--teal); }
+      .method-pills label:has(input:checked) {
+        border-color: var(--gold);
+        background: var(--surface-2);
+        color: var(--gold-soft);
+      }
+      .message-preview {
+        margin: 0 0 16px;
+        padding: 16px;
+        border: 1px dashed color-mix(in srgb, var(--gold) 55%, var(--line));
+        border-radius: 16px;
+        background: var(--bg-soft);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .order-panel .btn + .btn { margin-top: 10px; }
+      .after-copy {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+      .after-copy .icon { margin-top: 3px; color: var(--gold); }
+
       /* FAQ + final */
       .faq-layout {
         display: grid;
@@ -1206,6 +1325,9 @@
       <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
       <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="15" r="1" fill="currentColor"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></symbol>
     </svg>
 
     <header class="topbar">
@@ -1220,7 +1342,7 @@
         <nav class="top-links" aria-label="အဓိက မီနူး">
           <a href="#books">စာအုပ်များ</a>
           <a href="#features">အသုံးပြုပုံ</a>
-          <a href="#account">အကောင့်</a>
+          <a href="#account">ဝယ်ယူပုံ</a>
           <a
             class="btn btn-gold btn-small"
             href="https://muse.ai/s/caaaupakyny-khyup-app-xyb6xwxzexzcyxaxc/d1OZr2DXvHGo5Cogj9ezzscz4fONAIaFFxLI1pT-YHs"
@@ -1260,9 +1382,9 @@
                 App ဖွင့်ရန် / ဝင်ရန်
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
               </a>
-              <a class="btn btn-outline" href="#books">
-                <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
-                စာအုပ်များ ကြည့်ရန်
+              <a class="btn btn-outline" href="#account">
+                <svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>
+                Member ဝယ်ယူပုံ ကြည့်ရန်
               </a>
             </div>
             <p class="account-note">
@@ -1646,73 +1768,149 @@
         <div class="wrap">
           <div class="section-head">
             <div>
-              <span class="section-label">အကောင့်ရယူပုံ</span>
-              <h2 id="account-title" class="display">ဝယ်ယူပြီးရင် အကောင့် ထုတ်ပေးပါမယ်</h2>
+              <span class="section-label">Member ဖြစ်လာပုံ</span>
+              <h2 id="account-title" class="display">အခမဲ့ စမ်းဖတ်ပြီး ၅ ဆင့်နဲ့ အကောင့်ရယူပါ</h2>
             </div>
             <p>
-              အခမဲ့ ၁၀ အုပ်ကို အကောင့်မလိုဘဲ စတင်ဖတ်နိုင်ပါတယ်။ ကျန် ၄၀ အုပ်အတွက်တော့
-              ကိုယ်တိုင် မှတ်ပုံတင်စရာ မလိုဘဲ ဝယ်ယူသူ တစ်ဦးချင်းစီအတွက် သီးသန့်
-              member အကောင့်တစ်ခု ထုတ်ပေးပြီး တိုးတက်မှုတွေကို သီးခြားစီ သိမ်းထားပေးပါတယ်။
+              ကိုယ်တိုင် sign up လုပ်စရာ မလိုပါ။ အခမဲ့ ၁၀ အုပ်ကို အရင် စမ်းဖတ်ကြည့်ပြီး
+              ကြိုက်မှ ငွေချေပါ — ငွေချေပြီးကြောင်း screenshot ပို့လိုက်တာနဲ့
+              သင့်အတွက် သီးသန့် username နှင့် password ကို ထုတ်ပေးပါမည်။
             </p>
           </div>
+
+          <ol class="flow-progress" aria-label="ဝယ်ယူမှု အဆင့်များ အကျဉ်းချုပ်">
+            <li><b>၁</b> အခမဲ့ စမ်းဖတ်</li>
+            <li><b>၂</b> Plan ရွေး</li>
+            <li><b>၃</b> ငွေချေ</li>
+            <li><b>၄</b> Screenshot ပို့</li>
+            <li><b>၅</b> အကောင့်ဝင်</li>
+          </ol>
 
           <div class="account-layout">
             <ol class="account-steps">
               <li>
                 <span class="num">၁</span>
                 <div>
-                  <h3>အခမဲ့ စတင်ဖတ်ပါ</h3>
-                  <p>စာအုပ် ၁၀ အုပ်ကို အခမဲ့ ဖတ်ကြည့်ပြီး ကျန် ၄၀ အုပ်အတွက် member အကောင့် မှာယူလိုပါက ဆက်သွယ်ရန် — [ ]</p>
+                  <h3>အခမဲ့ ၁၀ အုပ် စမ်းဖတ်ပါ</h3>
+                  <p>အကောင့်မလိုဘဲ မည်သူမဆို စတင်ဖတ်နိုင်ပါတယ်။ သင်ခန်းစာပုံစံကို ကြိုက်နှစ်သက်မှ member ဆက်ဝယ်ပါ။</p>
+                  <div class="step-action">
+                    <a class="btn btn-gold" href="https://muse.ai/s/caaaupakyny-khyup-app-xyb6xwxzexzcyxaxc/d1OZr2DXvHGo5Cogj9ezzscz4fONAIaFFxLI1pT-YHs" target="_blank" rel="noopener">
+                      အခမဲ့ စတင်ဖတ်ရန်
+                      <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                    </a>
+                  </div>
                 </div>
               </li>
               <li>
                 <span class="num">၂</span>
                 <div>
-                  <h3>ငွေပေးချေပါ</h3>
-                  <p>ဈေးနှုန်း — [ ] ကျပ် · အသုံးပြုခွင့်ကာလ — [ ] · ငွေပေးချေမှုနည်းလမ်း — [ ]</p>
+                  <h3>Member plan ရွေးပါ</h3>
+                  <p>Member ဝင်လိုက်တာနဲ့ ကျန် စာအုပ် ၄၀ အုပ်လုံး ပွင့်သွားပါမည်။</p>
+                  <div class="pay-methods">
+                    <div class="pay-method">
+                      <strong><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>Member plan</strong>
+                      <span>ဈေးနှုန်း — [ ] ကျပ် · အသုံးပြုခွင့်ကာလ — [ ]</span>
+                    </div>
+                  </div>
                 </div>
               </li>
               <li>
                 <span class="num">၃</span>
                 <div>
-                  <h3>member အကောင့် လက်ခံပါ</h3>
-                  <p>member သီးသန့် စာအုပ် ၄၀ အုပ်အတွက် အသုံးပြုသူအမည် (username) နှင့် စကားဝှက် (password) ကို ဝယ်ယူသူထံ ပို့ပေးပါမည်။</p>
+                  <h3>KBZPay သို့မဟုတ် WavePay ဖြင့် ငွေချေပါ</h3>
+                  <p>အဆင်ပြေတဲ့ နည်းလမ်းတစ်ခုနဲ့ ငွေလွှဲပြီး ငွေချေပြီးကြောင်း screenshot ကို သိမ်းထားပါ။</p>
+                  <div class="pay-methods">
+                    <div class="pay-method">
+                      <strong><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg>KBZPay</strong>
+                      <span>အမည် — [ ] · နံပါတ် — [ ]</span>
+                    </div>
+                    <div class="pay-method">
+                      <strong><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg>WavePay</strong>
+                      <span>အမည် — [ ] · နံပါတ် — [ ]</span>
+                    </div>
+                  </div>
                 </div>
               </li>
               <li>
                 <span class="num">၄</span>
                 <div>
-                  <h3>App ဖွင့်ပြီး ဝင်ပါ</h3>
-                  <p>ဒီစာမျက်နှာက App ဖွင့်ရန် ခလုတ်ကို နှိပ်ပြီး ရရှိထားသော အကောင့်ဖြင့် ဝင်ရောက်ဖတ်ရှုနိုင်ပါပြီ။</p>
+                  <h3>Screenshot နှင့် မှာယူစာသား ပို့ပါ</h3>
+                  <p>
+                    ဘေးက ပုံစံမှာ အမည်နဲ့ ဖုန်းနံပါတ် ဖြည့်ပြီး မှာယူစာသားကို ကူးယူပါ။
+                    ပြီးရင် Telegram — [ ] သို့ ငွေချေ screenshot နဲ့အတူ ပူးတွဲပို့ပေးပါ။
+                  </p>
+                  <div class="step-action">
+                    <button class="btn btn-ghost copy-order-btn" type="button">
+                      <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+                      မှာယူစာသား ကူးယူရန်
+                    </button>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="num">၅</span>
+                <div>
+                  <h3>အကောင့်လက်ခံပြီး App ထဲ ဝင်ပါ</h3>
+                  <p>
+                    Screenshot စစ်ဆေးပြီးတာနဲ့ သင့်အတွက် သီးသန့် username နှင့် password ကို
+                    ပြန်ပို့ပေးပါမည်။ App ဖွင့်ပြီး အဲဒီအကောင့်နဲ့ ဝင်လိုက်တာနဲ့
+                    member စာအုပ် ၄၀ အုပ်လုံး ပွင့်သွားပြီး တိုးတက်မှုတွေကို
+                    သင့်အကောင့်ထဲမှာ သီးသန့် သိမ်းထားပေးပါမည်။
+                  </p>
+                  <div class="step-action">
+                    <a class="btn btn-gold" href="https://muse.ai/s/caaaupakyny-khyup-app-xyb6xwxzexzcyxaxc/d1OZr2DXvHGo5Cogj9ezzscz4fONAIaFFxLI1pT-YHs" target="_blank" rel="noopener">
+                      App ဖွင့်ရန် / ဝင်ရန်
+                      <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                    </a>
+                  </div>
                 </div>
               </li>
             </ol>
 
             <aside class="order-panel" aria-labelledby="order-title">
-              <h3 id="order-title">မှာယူရန် အချက်အလက်</h3>
-              <p>ဈေးနှုန်းနှင့် ဆက်သွယ်ရန်အချက်အလက်များကို မကြာမီ ဖြည့်သွင်းပါမည်။</p>
-              <dl class="order-lines">
-                <div><dt>အခမဲ့ စာအုပ်များ</dt><dd>၁၀ အုပ်</dd></div>
-                <div><dt>member စာအုပ်များ</dt><dd>၄၀ အုပ်</dd></div>
-                <div><dt>ဈေးနှုန်း</dt><dd>[ ] ကျပ်</dd></div>
-                <div><dt>အသုံးပြုခွင့်ကာလ</dt><dd>[ ]</dd></div>
-                <div><dt>ငွေပေးချေမှုနည်းလမ်း</dt><dd>[ ]</dd></div>
-                <div><dt>ဆက်သွယ်ရန်</dt><dd>[ ]</dd></div>
-              </dl>
-              <a
-                class="btn btn-gold"
-                href="https://muse.ai/s/caaaupakyny-khyup-app-xyb6xwxzexzcyxaxc/d1OZr2DXvHGo5Cogj9ezzscz4fONAIaFFxLI1pT-YHs"
-                target="_blank"
-                rel="noopener"
-              >
-                App ဖွင့်ရန် / ဝင်ရန်
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-              </a>
-              <button class="btn copy-btn" id="copy-order" type="button">
+              <h3 id="order-title">မှာယူစာသား ပြင်ဆင်ရန်</h3>
+              <p>အချက်အလက် ဖြည့်လိုက်တာနဲ့ ပို့ရမယ့်စာသား အလိုအလျောက် ဖြစ်လာပါမည်။ ကူးယူပြီး Telegram မှာ screenshot နဲ့အတူ ပို့လိုက်ရုံပါပဲ။</p>
+
+              <form class="order-form" id="order-form">
+                <div class="field">
+                  <label for="buyer-name">အမည်</label>
+                  <input id="buyer-name" type="text" placeholder="သင့်အမည်" autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="buyer-phone">ဖုန်းနံပါတ်</label>
+                  <input id="buyer-phone" type="tel" placeholder="09-xxx xxx xxx" autocomplete="tel" inputmode="tel" />
+                </div>
+                <div class="field">
+                  <label for="buyer-plan">Plan</label>
+                  <select id="buyer-plan">
+                    <option value="Member — [ ] ကျပ် / [ ]">Member — [ ] ကျပ် / [ ]</option>
+                    <option value="အသေးစိတ် မေးမြန်းလိုပါသည်">အသေးစိတ် မေးမြန်းလိုပါသည်</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>ငွေချေနည်း</label>
+                  <div class="method-pills" role="radiogroup" aria-label="ငွေချေနည်း ရွေးချယ်ရန်">
+                    <label><input type="radio" name="pay-method" value="KBZPay" checked /> KBZPay</label>
+                    <label><input type="radio" name="pay-method" value="WavePay" /> WavePay</label>
+                  </div>
+                </div>
+              </form>
+
+              <pre class="message-preview" id="message-preview" aria-live="polite"></pre>
+
+              <button class="btn btn-gold copy-order-btn" type="button">
                 <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
                 မှာယူစာသား ကူးယူရန်
               </button>
-              <p class="placeholder-note">[ ] နေရာများသည် နောက်မှ ဖြည့်ရန် ထားရှိခြင်းဖြစ်သည်။</p>
+              <a class="btn copy-btn" href="https://muse.ai/s/caaaupakyny-khyup-app-xyb6xwxzexzcyxaxc/d1OZr2DXvHGo5Cogj9ezzscz4fONAIaFFxLI1pT-YHs" target="_blank" rel="noopener">
+                App ဖွင့်ရန် / ဝင်ရန်
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+              <p class="after-copy">
+                <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+                <span>ကူးယူပြီးရင် Telegram — [ ] သို့ ငွေချေ screenshot နဲ့အတူ ပို့ပေးပါ။ အကောင့်ကို အဲဒီကပဲ ပြန်ပို့ပေးပါမည်။</span>
+              </p>
+              <p class="placeholder-note">ဈေးနှုန်း၊ ငွေလွှဲနံပါတ်နှင့် Telegram ဆက်သွယ်ရန်တို့မှာ [ ] နေရာတွင် မကြာမီ ဖြည့်သွင်းပါမည်။</p>
             </aside>
           </div>
         </div>
@@ -1730,8 +1928,24 @@
               <p>ရပါတယ်။ စာအုပ် ၅၀ အုပ်ထဲက ၁၀ အုပ်ကို မည်သူမဆို အခမဲ့ ဖတ်နိုင်ပြီး ကျန် ၄၀ အုပ်မှာ member များအတွက်သာ ဖြစ်ပါတယ်။</p>
             </details>
             <details>
-              <summary>ကိုယ်တိုင် အကောင့်ဖွင့်လို့ ရပါသလား။</summary>
-              <p>မရပါ။ member ဝယ်ယူသူများကို အသုံးပြုသူအမည် (username) နှင့် စကားဝှက် (password) ထုတ်ပေးပြီး အဲဒီအကောင့်ဖြင့် ဝင်ရောက်ရပါမည်။</p>
+              <summary>ကိုယ်တိုင် sign up လုပ်လို့ ရပါသလား။</summary>
+              <p>မလိုပါ။ အခမဲ့ ၁၀ အုပ်ကို အကောင့်မလိုဘဲ စမ်းဖတ်နိုင်ပြီး member ဝယ်ယူသူများကိုတော့ username နှင့် password ထုတ်ပေးပြီး အဲဒီအကောင့်ဖြင့် ဝင်ရောက်ရပါမည်။</p>
+            </details>
+            <details>
+              <summary>ငွေချေပြီးရင် ဘာပို့ရမလဲ။</summary>
+              <p>ငွေချေပြီးကြောင်း screenshot နဲ့အတူ အမည်၊ ဖုန်းနံပါတ်နှင့် ရွေးထားတဲ့ plan ပါတဲ့ မှာယူစာသားကို Telegram — [ ] သို့ ပို့ပေးပါ။ အပေါ်က ပုံစံမှာ ဖြည့်ပြီး စာသားကို အလွယ်တကူ ကူးယူနိုင်ပါတယ်။</p>
+            </details>
+            <details>
+              <summary>ငွေချေပြီးရင် အကောင့် ဘယ်လောက်ကြာမှ ရမလဲ။</summary>
+              <p>Screenshot စစ်ဆေးပြီးတာနဲ့ username နှင့် password ကို Telegram ကပဲ ပြန်ပို့ပေးပါမည်။ ပုံမှန်ကြာချိန် — [ ]</p>
+            </details>
+            <details>
+              <summary>Password မေ့သွားရင် ဘယ်လိုလုပ်ရမလဲ။</summary>
+              <p>Telegram — [ ] သို့ ဆက်သွယ်ပြီး ဝယ်ယူစဉ်က ဖုန်းနံပါတ်နဲ့ ငွေချေ screenshot ကို ပြန်ပြပေးပါ။ Password အသစ် ပြန်ထုတ်ပေးပါမည်။</p>
+            </details>
+            <details>
+              <summary>အကောင့်တစ်ခုကို လူအများနဲ့ မျှသုံးလို့ ရပါသလား။</summary>
+              <p>အကောင့်တစ်ခုက လူတစ်ဦးအတွက်သာ ဖြစ်ပါတယ်။ နေ့စဉ်ဆက်တိုက်ဖတ်ရှုမှု၊ XP၊ အဆင့်နှင့် သိမ်းထားသော အတွေးများက အကောင့်ပိုင်ရှင်အလိုက် သီးသန့် မှတ်ထားတာမို့ မျှသုံးရင် တိုးတက်မှုတွေ ရောသွားနိုင်ပါတယ်။</p>
             </details>
             <details>
               <summary>ဖုန်းနဲ့ သုံးလို့ ရပါသလား။</summary>
@@ -1786,7 +2000,7 @@
         <nav class="footer-links" aria-label="အောက်ခြေ မီနူး">
           <a href="#books">စာအုပ်များ</a>
           <a href="#features">အသုံးပြုပုံ</a>
-          <a href="#account">အကောင့်</a>
+          <a href="#account">ဝယ်ယူပုံ</a>
           <a href="https://muse.ai/s/caaaupakyny-khyup-app-xyb6xwxzexzcyxaxc/d1OZr2DXvHGo5Cogj9ezzscz4fONAIaFFxLI1pT-YHs" target="_blank" rel="noopener">App ဖွင့်ရန်</a>
         </nav>
       </div>
@@ -1804,7 +2018,7 @@
         App ဖွင့်ရန်
         <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
       </a>
-      <a href="#account"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>အကောင့်</a>
+      <a href="#account"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>ဝယ်ယူပုံ</a>
     </nav>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1960,42 +2174,69 @@
           });
         });
 
-        /* Copy an order message with placeholders */
-        var copyButton = document.getElementById("copy-order");
-        copyButton.addEventListener("click", function () {
-          var message = [
-            "မင်္ဂလာပါ။ Nexora Orbit စာအုပ်အကျဉ်းချုပ် App အကောင့် မှာယူလိုပါတယ်။",
-            "အမည် — [ ]",
-            "ဖုန်းနံပါတ် — [ ]",
-            "ဈေးနှုန်း — [ ] ကျပ်",
-            "အသုံးပြုခွင့်ကာလ — [ ]"
-          ].join("\n");
+        /* Order message builder: fill in, copy, send with payment screenshot */
+        var buyerName = document.getElementById("buyer-name");
+        var buyerPhone = document.getElementById("buyer-phone");
+        var buyerPlan = document.getElementById("buyer-plan");
+        var messagePreview = document.getElementById("message-preview");
 
-          function done() {
-            showToast("မှာယူစာသားကို ကူးယူလိုက်ပါပြီ");
-          }
-          function fallback() {
-            var area = document.createElement("textarea");
-            area.value = message;
-            area.setAttribute("readonly", "");
-            area.style.position = "fixed";
-            area.style.opacity = "0";
-            document.body.appendChild(area);
-            area.select();
-            try {
-              document.execCommand("copy");
-              done();
-            } catch (error) {
-              showToast("ကူးယူ၍ မရပါ။ စာသားကို ကိုယ်တိုင် ရွေးကူးပါ။");
+        function orderMessage() {
+          var method = document.querySelector('input[name="pay-method"]:checked');
+          var lines = [
+            "မင်္ဂလာပါ။ Nexora Orbit Member အကောင့် မှာယူလိုပါတယ်။",
+            "အမည် — " + (buyerName.value.trim() || "[ ]"),
+            "ဖုန်းနံပါတ် — " + (buyerPhone.value.trim() || "[ ]"),
+            "Plan — " + buyerPlan.value,
+            "ငွေချေနည်း — " + (method ? method.value : "[ ]"),
+            "ငွေချေပြီး screenshot ကို ဒီစာနဲ့အတူ ပူးတွဲပို့ထားပါတယ်။",
+            "ကျေးဇူးပြုပြီး username နှင့် password ထုတ်ပေးပါ။"
+          ];
+          return lines.join("\n");
+        }
+        function renderOrderMessage() {
+          messagePreview.textContent = orderMessage();
+        }
+        [buyerName, buyerPhone, buyerPlan].forEach(function (el) {
+          el.addEventListener("input", renderOrderMessage);
+          el.addEventListener("change", renderOrderMessage);
+        });
+        Array.prototype.forEach.call(
+          document.querySelectorAll('input[name="pay-method"]'),
+          function (el) { el.addEventListener("change", renderOrderMessage); }
+        );
+        document.getElementById("order-form").addEventListener("submit", function (event) {
+          event.preventDefault();
+        });
+        renderOrderMessage();
+
+        Array.prototype.forEach.call(document.querySelectorAll(".copy-order-btn"), function (copyButton) {
+          copyButton.addEventListener("click", function () {
+            var message = orderMessage();
+            function done() {
+              showToast("မှာယူစာသား ကူးယူပြီးပါပြီ — Telegram မှာ screenshot နဲ့အတူ ပို့ပေးပါ");
             }
-            document.body.removeChild(area);
-          }
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(message).then(done).catch(fallback);
-          } else {
-            fallback();
-          }
+            function fallback() {
+              var area = document.createElement("textarea");
+              area.value = message;
+              area.setAttribute("readonly", "");
+              area.style.position = "fixed";
+              area.style.opacity = "0";
+              document.body.appendChild(area);
+              area.select();
+              try {
+                document.execCommand("copy");
+                done();
+              } catch (error) {
+                showToast("ကူးယူ၍ မရပါ။ စာသားကို ကိုယ်တိုင် ရွေးကူးပါ။");
+              }
+              document.body.removeChild(area);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(message).then(done).catch(fallback);
+            } else {
+              fallback();
+            }
+          });
         });
       })();
     </script>
