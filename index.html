@@ -1164,6 +1164,64 @@
       .signup-success .btn { margin-top: 10px; }
       .btn[disabled] { opacity: 0.65; cursor: wait; transform: none; }
 
+      /* Pricing */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin: 0 0 40px;
+      }
+      .plan-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        min-height: 196px;
+        padding: 22px 20px 20px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--bg);
+        color: var(--text);
+        text-align: left;
+        transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+      }
+      .plan-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+      .plan-card[aria-pressed="true"] {
+        border-color: var(--gold);
+        background: var(--surface-2);
+        box-shadow: 0 0 0 1px var(--gold) inset;
+      }
+      .plan-card.best {
+        background: linear-gradient(160deg, #2a1b47, var(--teal-deep));
+        border-color: rgba(192, 132, 252, 0.65);
+      }
+      .plan-badge {
+        position: absolute;
+        top: -13px;
+        right: 16px;
+        padding: 4px 13px;
+        border-radius: 999px;
+        background: var(--gold);
+        color: #21083d;
+        font-size: 0.86rem;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+      .plan-duration { color: var(--gold-soft); font-weight: 700; font-size: 1.05rem; }
+      .plan-price { font-size: 1.85rem; font-weight: 700; line-height: 1.35; }
+      .plan-price small { font-size: 1rem; color: var(--muted); font-weight: 700; }
+      .plan-per { color: var(--muted); font-size: 0.95rem; }
+      .plan-save {
+        margin-top: auto;
+        padding-top: 12px;
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 0.94rem;
+      }
+      .plan-card .plan-pick { color: var(--muted); font-size: 0.86rem; font-weight: 700; }
+      .plan-card[aria-pressed="true"] .plan-pick { color: var(--gold-soft); }
+
       /* FAQ + final */
       .faq-layout {
         display: grid;
@@ -1312,6 +1370,7 @@
         .order-panel { position: static; }
         .section-head { grid-template-columns: 1fr; align-items: start; }
         .tier-strip { grid-template-columns: minmax(0, 1fr); }
+        .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .library-tools { grid-template-columns: 1fr; }
         .filters { justify-content: flex-start; }
       }
@@ -1344,6 +1403,8 @@
         .feature-icon { width: 48px; height: 48px; border-radius: 15px; }
         .account-steps li { grid-template-columns: 44px 1fr; gap: 14px; }
         .account-steps .num { width: 44px; height: 44px; }
+        .plan-card { min-height: 178px; padding: 20px 16px 16px; }
+        .plan-price { font-size: 1.55rem; }
         .footer-inner { flex-direction: column; }
         .toast { bottom: calc(98px + var(--bottom-safe)); }
 
@@ -1890,6 +1951,38 @@
             <li><b>၅</b> Telegram ကနေ အကောင့်ရ</li>
           </ol>
 
+          <div class="pricing-grid" role="group" aria-label="Member plan ဈေးနှုန်းများ — ရွေးချယ်ရန် နှိပ်ပါ">
+            <button type="button" class="plan-card" data-plan="၁ လ — ၃,၀၀၀ ကျပ်" aria-pressed="false">
+              <span class="plan-duration">၁ လ</span>
+              <span class="plan-price">၃,၀၀၀ <small>ကျပ်</small></span>
+              <span class="plan-per">တစ်လ ၃,၀၀၀ ကျပ် · တစ်ရက် ၁၀၀ ကျပ်</span>
+              <span class="plan-save">စမ်းဝင်ရန် အလွယ်ဆုံး</span>
+              <span class="plan-pick">ဒီ plan ရွေးရန် နှိပ်ပါ</span>
+            </button>
+            <button type="button" class="plan-card" data-plan="၃ လ — ၇,၅၀၀ ကျပ်" aria-pressed="false">
+              <span class="plan-duration">၃ လ</span>
+              <span class="plan-price">၇,၅၀၀ <small>ကျပ်</small></span>
+              <span class="plan-per">တစ်လ ၂,၅၀၀ ကျပ် · တစ်ရက် ၈၃ ကျပ်ခန့်</span>
+              <span class="plan-save">၁၇% သက်သာသည်</span>
+              <span class="plan-pick">ဒီ plan ရွေးရန် နှိပ်ပါ</span>
+            </button>
+            <button type="button" class="plan-card" data-plan="၆ လ — ၁၂,၀၀၀ ကျပ်" aria-pressed="false">
+              <span class="plan-duration">၆ လ</span>
+              <span class="plan-price">၁၂,၀၀၀ <small>ကျပ်</small></span>
+              <span class="plan-per">တစ်လ ၂,၀၀၀ ကျပ် · တစ်ရက် ၆၇ ကျပ်ခန့်</span>
+              <span class="plan-save">၃၃% သက်သာသည်</span>
+              <span class="plan-pick">ဒီ plan ရွေးရန် နှိပ်ပါ</span>
+            </button>
+            <button type="button" class="plan-card best" data-plan="၁၂ လ — ၁၈,၀၀၀ ကျပ်" aria-pressed="true">
+              <span class="plan-badge">အတန်ဆုံး</span>
+              <span class="plan-duration">၁၂ လ</span>
+              <span class="plan-price">၁၈,၀၀၀ <small>ကျပ်</small></span>
+              <span class="plan-per">တစ်လ ၁,၅၀၀ ကျပ် · တစ်ရက် ၅၀ ကျပ်သာ</span>
+              <span class="plan-save">၅၀% သက်သာသည် — တစ်ဝက်ဈေး</span>
+              <span class="plan-pick">ရွေးထားပြီး ✓</span>
+            </button>
+          </div>
+
           <div class="account-layout">
             <ol class="account-steps">
               <li>
@@ -1909,12 +2002,12 @@
                 <span class="num">၂</span>
                 <div>
                   <h3>Member plan ရွေးပါ</h3>
-                  <p>Member ဝင်လိုက်တာနဲ့ ကျန် စာအုပ် ၄၀ အုပ်လုံး ပွင့်သွားပါမည်။</p>
+                  <p>Member ဝင်လိုက်တာနဲ့ ကျန် စာအုပ် ၄၀ အုပ်လုံး ပွင့်သွားပါမည်။ အပေါ်က plan card ကို နှိပ်ပြီး ရွေးထားလိုက်ပါ — Sign Up Request ပုံစံထဲမှာ အလိုအလျောက် ပါသွားပါမည်။</p>
                   <div class="pay-methods">
-                    <div class="pay-method">
-                      <strong><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>Member plan</strong>
-                      <span>ဈေးနှုန်း မကြာမီ ကြေညာပါမည်</span>
-                    </div>
+                    <div class="pay-method"><strong>၁ လ</strong><span class="num-text">၃,၀၀၀ ကျပ်</span><span>တစ်လ ၃,၀၀၀</span></div>
+                    <div class="pay-method"><strong>၃ လ</strong><span class="num-text">၇,၅၀၀ ကျပ်</span><span>တစ်လ ၂,၅၀၀ · ၁၇% သက်သာ</span></div>
+                    <div class="pay-method"><strong>၆ လ</strong><span class="num-text">၁၂,၀၀၀ ကျပ်</span><span>တစ်လ ၂,၀၀၀ · ၃၃% သက်သာ</span></div>
+                    <div class="pay-method"><strong>၁၂ လ · အတန်ဆုံး</strong><span class="num-text">၁၈,၀၀၀ ကျပ်</span><span>တစ်လ ၁,၅၀၀ · ၅၀% သက်သာ · တစ်ရက် ၅၀ ကျပ်</span></div>
                   </div>
                 </div>
               </li>
@@ -2012,9 +2105,13 @@
                 <div class="field">
                   <label for="buyer-plan">Plan</label>
                   <select id="buyer-plan" name="plan">
-                    <option value="Member — ဈေးနှုန်း မကြာမီ">Member — ဈေးနှုန်း မကြာမီ ကြေညာပါမည်</option>
+                    <option value="၁ လ — ၃,၀၀၀ ကျပ်">၁ လ — ၃,၀၀၀ ကျပ် (တစ်လ ၃,၀၀၀)</option>
+                    <option value="၃ လ — ၇,၅၀၀ ကျပ်">၃ လ — ၇,၅၀၀ ကျပ် (တစ်လ ၂,၅၀၀ · ၁၇% သက်သာ)</option>
+                    <option value="၆ လ — ၁၂,၀၀၀ ကျပ်">၆ လ — ၁၂,၀၀၀ ကျပ် (တစ်လ ၂,၀၀၀ · ၃၃% သက်သာ)</option>
+                    <option value="၁၂ လ — ၁၈,၀၀၀ ကျပ်" selected>၁၂ လ — ၁၈,၀၀၀ ကျပ် (တစ်လ ၁,၅၀၀ · ၅၀% သက်သာ) — အတန်ဆုံး</option>
                     <option value="အသေးစိတ် မေးမြန်းလိုပါသည်">အသေးစိတ် မေးမြန်းလိုပါသည်</option>
                   </select>
+                  <p class="hint" id="plan-amount-hint">ငွေလွှဲရမည့်ပမာဏ — ၁၈,၀၀၀ ကျပ် (တစ်ရက် ၅၀ ကျပ်သာ)</p>
                 </div>
                 <div class="field">
                   <label>ငွေချေနည်း</label>
@@ -2069,7 +2166,7 @@
                 <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
                 <span>ပို့လို့ မရရင် Telegram — <strong>09777708620</strong> သို့ username၊ Telegram ဖုန်းနံပါတ်နှင့် ငွေချေ screenshot ကို တိုက်ရိုက် ပို့ပေးပါ။ <button type="button" class="copy-num-btn" data-copy="09777708620" aria-label="Telegram နံပါတ် 09777708620 ကူးယူရန်"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>နံပါတ် ကူးယူရန်</button></span>
               </p>
-              <p class="placeholder-note">Member ဈေးနှုန်းကို မကြာမီ ကြေညာပါမည်။ မေးမြန်းလိုပါက Telegram — 09777708620 သို့ ဆက်သွယ်ပါ။</p>
+              <p class="placeholder-note">၁ လ ၃,၀၀၀ ကျပ်မှ စတင်ပြီး ၁၂ လ plan က တစ်လ ၁,၅၀၀ ကျပ် (တစ်ရက် ၅၀ ကျပ်) ဖြင့် အတန်ဆုံး ဖြစ်ပါတယ်။ မေးမြန်းလိုပါက Telegram — 09777708620 သို့ ဆက်သွယ်ပါ။</p>
             </aside>
           </div>
         </div>
@@ -2082,6 +2179,10 @@
             <h2 id="faq-title" class="display">မစတင်ခင် သိထားသင့်သည်များ</h2>
           </div>
           <div class="faq-list">
+            <details>
+              <summary>Member ဈေးနှုန်း ဘယ်လောက်လဲ။</summary>
+              <p>၁ လ — ၃,၀၀၀ ကျပ် (တစ်လ ၃,၀၀၀)၊ ၃ လ — ၇,၅၀၀ ကျပ် (တစ်လ ၂,၅၀၀၊ ၁၇% သက်သာ)၊ ၆ လ — ၁၂,၀၀၀ ကျပ် (တစ်လ ၂,၀၀၀၊ ၃၃% သက်သာ)၊ ၁၂ လ — ၁၈,၀၀၀ ကျပ် (တစ်လ ၁,၅၀၀၊ ၅၀% သက်သာ) ဖြစ်ပါတယ်။ ၁၂ လ plan က အတန်ဆုံးဖြစ်ပြီး တစ်ရက်ကို ၅၀ ကျပ်သာ ကျပါတယ်။ Plan အားလုံးမှာ member စာအုပ် ၄၀ အုပ်လုံး ပွင့်ပါတယ်။</p>
+            </details>
             <details>
               <summary>အခမဲ့ ဖတ်လို့ ရပါသလား။</summary>
               <p>ရပါတယ်။ စာအုပ် ၅၀ အုပ်ထဲက ၁၀ အုပ်ကို မည်သူမဆို အခမဲ့ ဖတ်နိုင်ပြီး ကျန် ၄၀ အုပ်မှာ member များအတွက်သာ ဖြစ်ပါတယ်။</p>
@@ -2358,6 +2459,38 @@
           });
         });
 
+        /* Plan cards <-> Sign Up Request plan selector */
+        var planSelect = document.getElementById("buyer-plan");
+        var planHint = document.getElementById("plan-amount-hint");
+        var planCards = Array.prototype.slice.call(document.querySelectorAll(".plan-card"));
+        var planAmounts = {
+          "၁ လ — ၃,၀၀၀ ကျပ်": "ငွေလွှဲရမည့်ပမာဏ — ၃,၀၀၀ ကျပ် (တစ်ရက် ၁၀၀ ကျပ်)",
+          "၃ လ — ၇,၅၀၀ ကျပ်": "ငွေလွှဲရမည့်ပမာဏ — ၇,၅၀၀ ကျပ် (တစ်လ ၂,၅၀၀ · တစ်ရက် ၈၃ ကျပ်ခန့်)",
+          "၆ လ — ၁၂,၀၀၀ ကျပ်": "ငွေလွှဲရမည့်ပမာဏ — ၁၂,၀၀၀ ကျပ် (တစ်လ ၂,၀၀၀ · တစ်ရက် ၆၇ ကျပ်ခန့်)",
+          "၁၂ လ — ၁၈,၀၀၀ ကျပ်": "ငွေလွှဲရမည့်ပမာဏ — ၁၈,၀၀၀ ကျပ် (တစ်လ ၁,၅၀၀ · တစ်ရက် ၅၀ ကျပ်သာ)"
+        };
+        function syncPlanCards() {
+          planCards.forEach(function (card) {
+            var active = card.getAttribute("data-plan") === planSelect.value;
+            card.setAttribute("aria-pressed", String(active));
+            var pick = card.querySelector(".plan-pick");
+            if (pick) pick.textContent = active ? "ရွေးထားပြီး ✓" : "ဒီ plan ရွေးရန် နှိပ်ပါ";
+          });
+          if (planHint) {
+            planHint.textContent = planAmounts[planSelect.value] ||
+              "Plan အသေးစိတ်ကို Telegram — 09777708620 သို့ မေးမြန်းနိုင်ပါတယ်။";
+          }
+        }
+        planCards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            planSelect.value = card.getAttribute("data-plan");
+            syncPlanCards();
+            showToast(card.getAttribute("data-plan") + " plan ရွေးထားပြီးပါပြီ");
+          });
+        });
+        planSelect.addEventListener("change", syncPlanCards);
+        syncPlanCards();
+
         /* Sign Up Request: username + Telegram phone + payment screenshot -> owner */
         var signupForm = document.getElementById("signup-form");
         var usernameInput = document.getElementById("buyer-username");
@@ -2500,6 +2633,7 @@
 
         document.getElementById("signup-again").addEventListener("click", function () {
           signupForm.reset();
+          syncPlanCards();
           renderSsPreview();
           successBox.classList.remove("show");
           signupForm.style.display = "";
