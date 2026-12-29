@@ -1038,19 +1038,6 @@
         background: var(--surface-2);
         color: var(--gold-soft);
       }
-      .message-preview {
-        margin: 0 0 16px;
-        padding: 16px;
-        border: 1px dashed color-mix(in srgb, var(--gold) 55%, var(--line));
-        border-radius: 16px;
-        background: var(--bg-soft);
-        color: var(--text);
-        font-family: inherit;
-        font-size: 0.95rem;
-        line-height: 1.7;
-        white-space: pre-wrap;
-        word-break: break-word;
-      }
       .order-panel .btn + .btn { margin-top: 10px; }
       .after-copy {
         display: flex;
@@ -1061,6 +1048,104 @@
         font-size: 0.93rem;
       }
       .after-copy .icon { margin-top: 3px; color: var(--gold); }
+      .field .hint { margin: 6px 0 0; color: var(--muted); font-size: 0.88rem; }
+      .field .req { color: var(--coral); }
+      .field-error {
+        display: none;
+        margin: 7px 0 0;
+        color: #fda4af;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+      .field-error.show { display: block; }
+      .field input[aria-invalid="true"] { border-color: #f43f5e; }
+      .file-drop {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 76px;
+        padding: 14px 16px;
+        border: 1.5px dashed color-mix(in srgb, var(--gold) 55%, var(--line));
+        border-radius: 16px;
+        background: var(--bg-soft);
+        cursor: pointer;
+      }
+      .file-drop:hover { border-color: var(--gold); }
+      .file-drop .icon { width: 28px; height: 28px; color: var(--gold); }
+      .file-drop strong { display: block; line-height: 1.4; }
+      .file-drop span { color: var(--muted); font-size: 0.88rem; }
+      .file-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .file-drop:focus-within { outline: 3px solid var(--gold); outline-offset: 3px; }
+      .ss-preview {
+        display: none;
+        align-items: center;
+        gap: 14px;
+        margin-top: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+      }
+      .ss-preview.show { display: flex; }
+      .ss-preview img {
+        width: 56px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+      }
+      .ss-preview div { min-width: 0; flex: 1; }
+      .ss-preview strong {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.94rem;
+      }
+      .ss-preview span { color: var(--muted); font-size: 0.86rem; }
+      .ss-remove {
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--text);
+        font-weight: 700;
+      }
+      .form-alert {
+        display: none;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 16px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        font-size: 0.95rem;
+      }
+      .form-alert.show { display: flex; }
+      .form-alert .icon { margin-top: 3px; }
+      .form-alert.error {
+        border: 1px solid rgba(244, 63, 94, 0.55);
+        background: rgba(244, 63, 94, 0.12);
+        color: #fecdd3;
+      }
+      .signup-success { display: none; text-align: center; padding: 12px 0 4px; }
+      .signup-success.show { display: block; }
+      .signup-success .success-icon {
+        width: 72px;
+        height: 72px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: #21083d;
+      }
+      .signup-success .success-icon .icon { width: 34px; height: 34px; }
+      .signup-success h4 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.45; }
+      .signup-success p { margin: 0 0 10px; color: var(--muted); }
+      .signup-success .btn { margin-top: 10px; }
+      .btn[disabled] { opacity: 0.65; cursor: wait; transform: none; }
 
       /* FAQ + final */
       .faq-layout {
@@ -1392,7 +1477,8 @@
               <span>
                 အခမဲ့ ၁၀ အုပ်ကို မည်သူမဆို စတင်ဖတ်နိုင်ပါတယ်။ ကျန် ၄၀ အုပ်အတွက်တော့
                 ထုတ်ပေးထားသော အသုံးပြုသူအမည် (username) နှင့် စကားဝှက် (password) ဖြင့်
-                member အဖြစ် ဝင်ရောက်ရပါမည်။ ကိုယ်တိုင် အကောင့်ဖွင့်ရန် မလိုပါ။
+                member အဖြစ် ဝင်ရောက်ရပါမည်။ ငွေချေပြီးရင် ဒီ website မှာ
+                Sign Up Request တင်လိုက်ပါ — အကောင့်ကို သင့် Telegram ကို ပြန်ပို့ပေးပါမည်။
               </span>
             </p>
             <div class="hero-stats" aria-label="သင်ခန်းစာ အချက်အလက်များ">
@@ -1772,9 +1858,10 @@
               <h2 id="account-title" class="display">အခမဲ့ စမ်းဖတ်ပြီး ၅ ဆင့်နဲ့ အကောင့်ရယူပါ</h2>
             </div>
             <p>
-              ကိုယ်တိုင် sign up လုပ်စရာ မလိုပါ။ အခမဲ့ ၁၀ အုပ်ကို အရင် စမ်းဖတ်ကြည့်ပြီး
-              ကြိုက်မှ ငွေချေပါ — ငွေချေပြီးကြောင်း screenshot ပို့လိုက်တာနဲ့
-              သင့်အတွက် သီးသန့် username နှင့် password ကို ထုတ်ပေးပါမည်။
+              အခမဲ့ ၁၀ အုပ်ကို အရင် စမ်းဖတ်ကြည့်ပြီး ကြိုက်မှ ငွေချေပါ။ ငွေချေပြီးရင်
+              ဒီ website မှာပဲ Sign Up Request တင်လိုက်ပါ — လိုချင်တဲ့ username၊
+              Telegram ဖုန်းနံပါတ်နဲ့ ငွေချေပြီး screenshot တွဲပို့ရုံပါပဲ။
+              အကောင့်ကို ဖန်တီးပြီး သင့် Telegram ကို ပြန်ပို့ပေးပါမည်။
             </p>
           </div>
 
@@ -1782,8 +1869,8 @@
             <li><b>၁</b> အခမဲ့ စမ်းဖတ်</li>
             <li><b>၂</b> Plan ရွေး</li>
             <li><b>၃</b> ငွေချေ</li>
-            <li><b>၄</b> Screenshot ပို့</li>
-            <li><b>၅</b> အကောင့်ဝင်</li>
+            <li><b>၄</b> Sign Up Request တင်</li>
+            <li><b>၅</b> Telegram ကနေ အကောင့်ရ</li>
           </ol>
 
           <div class="account-layout">
@@ -1834,26 +1921,29 @@
               <li>
                 <span class="num">၄</span>
                 <div>
-                  <h3>Screenshot နှင့် မှာယူစာသား ပို့ပါ</h3>
+                  <h3>Website မှာ Sign Up Request တင်ပါ</h3>
                   <p>
-                    ဘေးက ပုံစံမှာ အမည်နဲ့ ဖုန်းနံပါတ် ဖြည့်ပြီး မှာယူစာသားကို ကူးယူပါ။
-                    ပြီးရင် Telegram — [ ] သို့ ငွေချေ screenshot နဲ့အတူ ပူးတွဲပို့ပေးပါ။
+                    ဘေးက Sign Up Request ပုံစံမှာ သုံးခု ဖြည့်ပြီး တင်လိုက်ပါ —
+                    (၁) လိုချင်တဲ့ username၊ (၂) Telegram ဖုန်းနံပါတ်၊
+                    (၃) ငွေချေပြီးသား screenshot (SS) ပုံ။
+                    Request က ကျွန်တော်တို့ဆီ တိုက်ရိုက် ရောက်လာပါမည်။
                   </p>
                   <div class="step-action">
-                    <button class="btn btn-ghost copy-order-btn" type="button">
-                      <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
-                      မှာယူစာသား ကူးယူရန်
-                    </button>
+                    <a class="btn btn-ghost" href="#signup">
+                      <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+                      Sign Up Request တင်ရန်
+                    </a>
                   </div>
                 </div>
               </li>
               <li>
                 <span class="num">၅</span>
                 <div>
-                  <h3>အကောင့်လက်ခံပြီး App ထဲ ဝင်ပါ</h3>
+                  <h3>Telegram ကနေ အကောင့် လက်ခံရယူပါ</h3>
                   <p>
-                    Screenshot စစ်ဆေးပြီးတာနဲ့ သင့်အတွက် သီးသန့် username နှင့် password ကို
-                    ပြန်ပို့ပေးပါမည်။ App ဖွင့်ပြီး အဲဒီအကောင့်နဲ့ ဝင်လိုက်တာနဲ့
+                    Screenshot စစ်ဆေးပြီးတာနဲ့ သင့်အတွက် အကောင့်ကို create လုပ်ပြီး
+                    username နှင့် password ကို သင့် Telegram ကို ပြန်ပို့ပေးပါမည်။
+                    App ဖွင့်ပြီး အဲဒီအကောင့်နဲ့ ဝင်လိုက်တာနဲ့
                     member စာအုပ် ၄၀ အုပ်လုံး ပွင့်သွားပြီး တိုးတက်မှုတွေကို
                     သင့်အကောင့်ထဲမှာ သီးသန့် သိမ်းထားပေးပါမည်။
                   </p>
@@ -1867,22 +1957,36 @@
               </li>
             </ol>
 
-            <aside class="order-panel" aria-labelledby="order-title">
-              <h3 id="order-title">မှာယူစာသား ပြင်ဆင်ရန်</h3>
-              <p>အချက်အလက် ဖြည့်လိုက်တာနဲ့ ပို့ရမယ့်စာသား အလိုအလျောက် ဖြစ်လာပါမည်။ ကူးယူပြီး Telegram မှာ screenshot နဲ့အတူ ပို့လိုက်ရုံပါပဲ။</p>
+            <aside class="order-panel" id="signup" aria-labelledby="order-title">
+              <h3 id="order-title">Sign Up Request တင်ရန်</h3>
+              <p>ငွေချေပြီးမှ တင်ပေးပါ။ Username၊ Telegram ဖုန်းနံပါတ်နဲ့ ငွေချေ screenshot (SS) သုံးခု လိုအပ်ပါတယ်။ အကောင့်ကို create လုပ်ပြီး သင့် Telegram ကို ပြန်ပို့ပေးပါမည်။</p>
 
-              <form class="order-form" id="order-form">
+              <div class="form-alert error" id="form-error" role="alert">
+                <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+                <span>ပို့၍ မရသေးပါ။ အင်တာနက် ပြန်စစ်ပြီး ထပ်ကြိုးစားပါ။ မရသေးရင် Telegram — [ ] သို့ username၊ Telegram ဖုန်းနံပါတ်နှင့် ငွေချေ screenshot ကို တိုက်ရိုက် ပို့ပေးပါ။</span>
+              </div>
+
+              <form class="order-form" id="signup-form" action="https://formsubmit.co/victorbashwe@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+                <input type="hidden" name="_subject" value="Nexora Orbit Sign Up Request" />
+                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
                 <div class="field">
-                  <label for="buyer-name">အမည်</label>
-                  <input id="buyer-name" type="text" placeholder="သင့်အမည်" autocomplete="name" />
+                  <label for="buyer-username">လိုချင်တဲ့ Username <span class="req">*</span></label>
+                  <input id="buyer-username" name="username" type="text" placeholder="ဥပမာ — aungmin123" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+                  <p class="hint">အင်္ဂလိပ်အက္ခရာ၊ ဂဏန်း၊ . _ - သာ သုံးပါ။ အနည်းဆုံး ၃ လုံး။</p>
+                  <p class="field-error" id="error-username"></p>
                 </div>
                 <div class="field">
-                  <label for="buyer-phone">ဖုန်းနံပါတ်</label>
-                  <input id="buyer-phone" type="tel" placeholder="09-xxx xxx xxx" autocomplete="tel" inputmode="tel" />
+                  <label for="buyer-telegram">Telegram ဖုန်းနံပါတ် <span class="req">*</span></label>
+                  <input id="buyer-telegram" name="telegram_phone" type="tel" placeholder="09-xxx xxx xxx" autocomplete="tel" inputmode="tel" required />
+                  <p class="hint">အကောင့်ကို ဒီနံပါတ်ရဲ့ Telegram ကို ပြန်ပို့ပေးပါမည်။</p>
+                  <p class="field-error" id="error-telegram"></p>
                 </div>
                 <div class="field">
                   <label for="buyer-plan">Plan</label>
-                  <select id="buyer-plan">
+                  <select id="buyer-plan" name="plan">
                     <option value="Member — [ ] ကျပ် / [ ]">Member — [ ] ကျပ် / [ ]</option>
                     <option value="အသေးစိတ် မေးမြန်းလိုပါသည်">အသေးစိတ် မေးမြန်းလိုပါသည်</option>
                   </select>
@@ -1890,27 +1994,55 @@
                 <div class="field">
                   <label>ငွေချေနည်း</label>
                   <div class="method-pills" role="radiogroup" aria-label="ငွေချေနည်း ရွေးချယ်ရန်">
-                    <label><input type="radio" name="pay-method" value="KBZPay" checked /> KBZPay</label>
-                    <label><input type="radio" name="pay-method" value="WavePay" /> WavePay</label>
+                    <label><input type="radio" name="payment_method" value="KBZPay" checked /> KBZPay</label>
+                    <label><input type="radio" name="payment_method" value="WavePay" /> WavePay</label>
                   </div>
                 </div>
+                <div class="field">
+                  <label for="payment-ss">ငွေချေပြီး Screenshot (SS) <span class="req">*</span></label>
+                  <label class="file-drop" for="payment-ss">
+                    <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+                    <span>
+                      <strong>SS ပုံ ရွေးချယ်ရန် နှိပ်ပါ</strong>
+                      <span>ပုံဖိုင်သာ (JPG / PNG) · အများဆုံး ၅ MB</span>
+                    </span>
+                    <input id="payment-ss" name="payment_screenshot" type="file" accept="image/*" required />
+                  </label>
+                  <div class="ss-preview" id="ss-preview">
+                    <img id="ss-thumb" alt="ရွေးထားသော ငွေချေ screenshot အစမ်းမြင်ကွင်း" />
+                    <div>
+                      <strong id="ss-name"></strong>
+                      <span id="ss-size"></span>
+                    </div>
+                    <button class="ss-remove" id="ss-remove" type="button">ဖယ်ရန်</button>
+                  </div>
+                  <p class="field-error" id="error-ss"></p>
+                </div>
+
+                <button class="btn btn-gold" id="signup-submit" type="submit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+                  <span id="signup-submit-text">Sign Up Request ပို့ရန်</span>
+                </button>
               </form>
 
-              <pre class="message-preview" id="message-preview" aria-live="polite"></pre>
+              <div class="signup-success" id="signup-success" role="status">
+                <div class="success-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                </div>
+                <h4>Request ရရှိပါပြီ</h4>
+                <p id="success-detail">ငွေချေ screenshot ကို စစ်ဆေးပြီး သင့်အကောင့်ကို create လုပ်ကာ username နှင့် password ကို သင့် Telegram ကို ပြန်ပို့ပေးပါမည်။ Telegram ကို ဖွင့်ထားပေးပါ။</p>
+                <a class="btn btn-gold" href="https://muse.ai/s/caaaupakyny-khyup-app-xyb6xwxzexzcyxaxc/d1OZr2DXvHGo5Cogj9ezzscz4fONAIaFFxLI1pT-YHs" target="_blank" rel="noopener">
+                  App ဖွင့်ရန် / ဝင်ရန်
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+                </a>
+                <button class="btn copy-btn" id="signup-again" type="button">နောက် Request တစ်ခု တင်ရန်</button>
+              </div>
 
-              <button class="btn btn-gold copy-order-btn" type="button">
-                <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
-                မှာယူစာသား ကူးယူရန်
-              </button>
-              <a class="btn copy-btn" href="https://muse.ai/s/caaaupakyny-khyup-app-xyb6xwxzexzcyxaxc/d1OZr2DXvHGo5Cogj9ezzscz4fONAIaFFxLI1pT-YHs" target="_blank" rel="noopener">
-                App ဖွင့်ရန် / ဝင်ရန်
-                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
-              </a>
               <p class="after-copy">
                 <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
-                <span>ကူးယူပြီးရင် Telegram — [ ] သို့ ငွေချေ screenshot နဲ့အတူ ပို့ပေးပါ။ အကောင့်ကို အဲဒီကပဲ ပြန်ပို့ပေးပါမည်။</span>
+                <span>ပို့လို့ မရရင် Telegram — [ ] သို့ username၊ Telegram ဖုန်းနံပါတ်နှင့် ငွေချေ screenshot ကို တိုက်ရိုက် ပို့ပေးပါ။</span>
               </p>
-              <p class="placeholder-note">ဈေးနှုန်း၊ ငွေလွှဲနံပါတ်နှင့် Telegram ဆက်သွယ်ရန်တို့မှာ [ ] နေရာတွင် မကြာမီ ဖြည့်သွင်းပါမည်။</p>
+              <p class="placeholder-note">ဈေးနှုန်း၊ ငွေလွှဲနံပါတ်နှင့် Telegram ဆက်သွယ်ရန်တို့မှာ [ ] နေရာတွင် မကြာမီ ဖြည့်သွင်းပါမည်။ ပထမဆုံးအကြိမ် တင်သွင်းမှုတွင် ပိုင်ရှင်က email ထဲက confirmation link ကို နှိပ်ပြီး form ကို activate လုပ်ရန် လိုနိုင်ပါသည်။</p>
             </aside>
           </div>
         </div>
@@ -1929,15 +2061,15 @@
             </details>
             <details>
               <summary>ကိုယ်တိုင် sign up လုပ်လို့ ရပါသလား။</summary>
-              <p>မလိုပါ။ အခမဲ့ ၁၀ အုပ်ကို အကောင့်မလိုဘဲ စမ်းဖတ်နိုင်ပြီး member ဝယ်ယူသူများကိုတော့ username နှင့် password ထုတ်ပေးပြီး အဲဒီအကောင့်ဖြင့် ဝင်ရောက်ရပါမည်။</p>
+              <p>အခမဲ့ ၁၀ အုပ်ကို အကောင့်မလိုဘဲ စမ်းဖတ်နိုင်ပါတယ်။ Member အတွက်တော့ ဒီ website မှာ Sign Up Request တင်ရပါမည် — လိုချင်တဲ့ username၊ Telegram ဖုန်းနံပါတ်နဲ့ ငွေချေပြီး screenshot တွဲပို့လိုက်ရင် အကောင့်ကို create လုပ်ပြီး username နှင့် password ကို သင့် Telegram ကို ပြန်ပို့ပေးပါမည်။</p>
             </details>
             <details>
-              <summary>ငွေချေပြီးရင် ဘာပို့ရမလဲ။</summary>
-              <p>ငွေချေပြီးကြောင်း screenshot နဲ့အတူ အမည်၊ ဖုန်းနံပါတ်နှင့် ရွေးထားတဲ့ plan ပါတဲ့ မှာယူစာသားကို Telegram — [ ] သို့ ပို့ပေးပါ။ အပေါ်က ပုံစံမှာ ဖြည့်ပြီး စာသားကို အလွယ်တကူ ကူးယူနိုင်ပါတယ်။</p>
+              <summary>ငွေချေပြီးရင် ဘာလုပ်ရမလဲ။</summary>
+              <p>ဒီ website က Sign Up Request ပုံစံမှာ လိုချင်တဲ့ username၊ Telegram ဖုန်းနံပါတ် ဖြည့်ပြီး ငွေချေပြီး screenshot (SS) ပုံ တွဲတင်လိုက်ပါ။ Request က ကျွန်တော်တို့ဆီ တိုက်ရိုက် ရောက်လာပါမည်။ ပို့လို့ မရရင် Telegram — [ ] သို့ အဲဒီသုံးခု တိုက်ရိုက် ပို့ပေးပါ။</p>
             </details>
             <details>
               <summary>ငွေချေပြီးရင် အကောင့် ဘယ်လောက်ကြာမှ ရမလဲ။</summary>
-              <p>Screenshot စစ်ဆေးပြီးတာနဲ့ username နှင့် password ကို Telegram ကပဲ ပြန်ပို့ပေးပါမည်။ ပုံမှန်ကြာချိန် — [ ]</p>
+              <p>Request နဲ့ screenshot စစ်ဆေးပြီးတာနဲ့ အကောင့်ကို create လုပ်ပြီး username နှင့် password ကို သင့် Telegram ကို ပြန်ပို့ပေးပါမည်။ ပုံမှန်ကြာချိန် — [ ]</p>
             </details>
             <details>
               <summary>Password မေ့သွားရင် ဘယ်လိုလုပ်ရမလဲ။</summary>
@@ -2174,70 +2306,154 @@
           });
         });
 
-        /* Order message builder: fill in, copy, send with payment screenshot */
-        var buyerName = document.getElementById("buyer-name");
-        var buyerPhone = document.getElementById("buyer-phone");
-        var buyerPlan = document.getElementById("buyer-plan");
-        var messagePreview = document.getElementById("message-preview");
+        /* Sign Up Request: username + Telegram phone + payment screenshot -> owner */
+        var signupForm = document.getElementById("signup-form");
+        var usernameInput = document.getElementById("buyer-username");
+        var telegramInput = document.getElementById("buyer-telegram");
+        var ssInput = document.getElementById("payment-ss");
+        var ssPreview = document.getElementById("ss-preview");
+        var ssThumb = document.getElementById("ss-thumb");
+        var ssName = document.getElementById("ss-name");
+        var ssSize = document.getElementById("ss-size");
+        var submitBtn = document.getElementById("signup-submit");
+        var submitText = document.getElementById("signup-submit-text");
+        var formError = document.getElementById("form-error");
+        var successBox = document.getElementById("signup-success");
+        var successDetail = document.getElementById("success-detail");
+        var MAX_SS_BYTES = 5 * 1024 * 1024;
+        var ssObjectUrl = null;
 
-        function orderMessage() {
-          var method = document.querySelector('input[name="pay-method"]:checked');
-          var lines = [
-            "မင်္ဂလာပါ။ Nexora Orbit Member အကောင့် မှာယူလိုပါတယ်။",
-            "အမည် — " + (buyerName.value.trim() || "[ ]"),
-            "ဖုန်းနံပါတ် — " + (buyerPhone.value.trim() || "[ ]"),
-            "Plan — " + buyerPlan.value,
-            "ငွေချေနည်း — " + (method ? method.value : "[ ]"),
-            "ငွေချေပြီး screenshot ကို ဒီစာနဲ့အတူ ပူးတွဲပို့ထားပါတယ်။",
-            "ကျေးဇူးပြုပြီး username နှင့် password ထုတ်ပေးပါ။"
-          ];
-          return lines.join("\n");
+        function setFieldError(input, errorId, message) {
+          var errorEl = document.getElementById(errorId);
+          if (message) {
+            errorEl.textContent = message;
+            errorEl.classList.add("show");
+            input.setAttribute("aria-invalid", "true");
+          } else {
+            errorEl.textContent = "";
+            errorEl.classList.remove("show");
+            input.removeAttribute("aria-invalid");
+          }
+          return !message;
         }
-        function renderOrderMessage() {
-          messagePreview.textContent = orderMessage();
+        function validateUsername() {
+          var value = usernameInput.value.trim();
+          if (!value) return setFieldError(usernameInput, "error-username", "လိုချင်တဲ့ username ဖြည့်ပေးပါ။");
+          if (!/^[A-Za-z0-9._-]{3,30}$/.test(value)) {
+            return setFieldError(usernameInput, "error-username", "Username က အင်္ဂလိပ်အက္ခရာ၊ ဂဏန်း၊ . _ - သာ ဖြစ်ရပြီး ၃ လုံးမှ ၃၀ လုံးအတွင်း ဖြစ်ရပါမည်။");
+          }
+          return setFieldError(usernameInput, "error-username", "");
         }
-        [buyerName, buyerPhone, buyerPlan].forEach(function (el) {
-          el.addEventListener("input", renderOrderMessage);
-          el.addEventListener("change", renderOrderMessage);
+        function validateTelegram() {
+          var value = telegramInput.value.trim();
+          var digits = value.replace(/[^0-9]/g, "");
+          if (!value) return setFieldError(telegramInput, "error-telegram", "Telegram ဖုန်းနံပါတ် ဖြည့်ပေးပါ။");
+          if (!/^[+0-9][0-9\s-]*$/.test(value) || digits.length < 7 || digits.length > 15) {
+            return setFieldError(telegramInput, "error-telegram", "Telegram ဖုန်းနံပါတ် မှန်မှန်ကန်ကန် ဖြည့်ပေးပါ (ဥပမာ — 09-xxx xxx xxx)။");
+          }
+          return setFieldError(telegramInput, "error-telegram", "");
+        }
+        function ssFile() {
+          return ssInput.files && ssInput.files.length ? ssInput.files[0] : null;
+        }
+        function validateSs() {
+          var file = ssFile();
+          if (!file) return setFieldError(ssInput, "error-ss", "ငွေချေပြီး screenshot (SS) ပုံ တွဲတင်ပေးပါ။");
+          if (file.type.indexOf("image/") !== 0) {
+            return setFieldError(ssInput, "error-ss", "Screenshot က ပုံဖိုင် (JPG / PNG) သာ ဖြစ်ရပါမည်။");
+          }
+          if (file.size > MAX_SS_BYTES) {
+            return setFieldError(ssInput, "error-ss", "ပုံဖိုင် ကြီးလွန်းပါတယ်။ ၅ MB အောက် ပုံကို ရွေးပေးပါ။");
+          }
+          return setFieldError(ssInput, "error-ss", "");
+        }
+        function renderSsPreview() {
+          var file = ssFile();
+          if (ssObjectUrl) {
+            URL.revokeObjectURL(ssObjectUrl);
+            ssObjectUrl = null;
+          }
+          if (!file || file.type.indexOf("image/") !== 0) {
+            ssPreview.classList.remove("show");
+            return;
+          }
+          ssObjectUrl = URL.createObjectURL(file);
+          ssThumb.src = ssObjectUrl;
+          ssName.textContent = file.name;
+          ssSize.textContent = (file.size / 1024).toFixed(0) + " KB · တွဲတင်ပြီး";
+          ssPreview.classList.add("show");
+        }
+
+        usernameInput.addEventListener("input", function () {
+          if (usernameInput.getAttribute("aria-invalid")) validateUsername();
         });
-        Array.prototype.forEach.call(
-          document.querySelectorAll('input[name="pay-method"]'),
-          function (el) { el.addEventListener("change", renderOrderMessage); }
-        );
-        document.getElementById("order-form").addEventListener("submit", function (event) {
+        telegramInput.addEventListener("input", function () {
+          if (telegramInput.getAttribute("aria-invalid")) validateTelegram();
+        });
+        ssInput.addEventListener("change", function () {
+          renderSsPreview();
+          validateSs();
+        });
+        document.getElementById("ss-remove").addEventListener("click", function () {
+          ssInput.value = "";
+          renderSsPreview();
+          setFieldError(ssInput, "error-ss", "");
+        });
+
+        signupForm.addEventListener("submit", function (event) {
           event.preventDefault();
-        });
-        renderOrderMessage();
+          formError.classList.remove("show");
+          var okUsername = validateUsername();
+          var okTelegram = validateTelegram();
+          var okSs = validateSs();
+          if (!okUsername || !okTelegram || !okSs) {
+            var firstInvalid = signupForm.querySelector('[aria-invalid="true"]');
+            if (firstInvalid) firstInvalid.focus();
+            showToast("လိုအပ်တဲ့ အချက်တွေ ပြည့်စုံအောင် ဖြည့်ပေးပါ");
+            return;
+          }
 
-        Array.prototype.forEach.call(document.querySelectorAll(".copy-order-btn"), function (copyButton) {
-          copyButton.addEventListener("click", function () {
-            var message = orderMessage();
-            function done() {
-              showToast("မှာယူစာသား ကူးယူပြီးပါပြီ — Telegram မှာ screenshot နဲ့အတူ ပို့ပေးပါ");
-            }
-            function fallback() {
-              var area = document.createElement("textarea");
-              area.value = message;
-              area.setAttribute("readonly", "");
-              area.style.position = "fixed";
-              area.style.opacity = "0";
-              document.body.appendChild(area);
-              area.select();
-              try {
-                document.execCommand("copy");
-                done();
-              } catch (error) {
-                showToast("ကူးယူ၍ မရပါ။ စာသားကို ကိုယ်တိုင် ရွေးကူးပါ။");
-              }
-              document.body.removeChild(area);
-            }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(message).then(done).catch(fallback);
-            } else {
-              fallback();
-            }
-          });
+          submitBtn.disabled = true;
+          submitText.textContent = "ပို့နေပါတယ်…";
+
+          fetch(signupForm.action, {
+            method: "POST",
+            body: new FormData(signupForm),
+            headers: { Accept: "application/json" }
+          })
+            .then(function (response) {
+              if (!response.ok) throw new Error("submit failed: " + response.status);
+              return response.text();
+            })
+            .then(function () {
+              successDetail.textContent =
+                "Username «" + usernameInput.value.trim() + "» အတွက် request ရရှိပါပြီ။ " +
+                "ငွေချေ screenshot ကို စစ်ဆေးပြီး သင့်အကောင့်ကို create လုပ်ကာ " +
+                "username နှင့် password ကို Telegram နံပါတ် " + telegramInput.value.trim() +
+                " ကို ပြန်ပို့ပေးပါမည်။ Telegram ကို ဖွင့်ထားပေးပါ။";
+              signupForm.style.display = "none";
+              successBox.classList.add("show");
+              successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+              showToast("Sign Up Request ပို့ပြီးပါပြီ");
+            })
+            .catch(function () {
+              formError.classList.add("show");
+              formError.scrollIntoView({ behavior: "smooth", block: "center" });
+            })
+            .then(function () {
+              submitBtn.disabled = false;
+              submitText.textContent = "Sign Up Request ပို့ရန်";
+            });
         });
+
+        document.getElementById("signup-again").addEventListener("click", function () {
+          signupForm.reset();
+          renderSsPreview();
+          successBox.classList.remove("show");
+          signupForm.style.display = "";
+          usernameInput.focus();
+        });
+
       })();
     </script>
   </body>
